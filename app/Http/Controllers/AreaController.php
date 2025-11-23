@@ -11,12 +11,14 @@ class AreaController extends BaseController
     {
         $data = $request->json()->all();
 
+        //kalo angkanya ga ada atau bukan angka
         if (!isset($data['radius'])) {
             return response()->json([
                 'error' => 'Input radius tidak valid.'
             ], 422);
         }
 
+        //kalo yg di input bukan angka
         if (!is_numeric($data['radius'])) {
             return response()->json([
                 'error' => 'Radius harus berupa angka.'
@@ -25,6 +27,7 @@ class AreaController extends BaseController
 
         $radius = (float) $data['radius'];
 
+        //kalo radius yg di input angka negatif
         if ($radius < 0) {
             return response()->json([
                 'error' => 'Radius harus berupa angka non-negatif.'
